@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#120b07">
+<title>تمرين السلة 🏀</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+:root{--ac:#e8581c;--ac2:#ffa24a;--tx:#f6efe8;--mu:#bfb3a6;--gl:rgba(24,14,8,.66);--bd:rgba(255,200,150,.18);--dn:#ff7b6b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--tx);font-family:Cairo,Tahoma,Arial,sans-serif;line-height:1.6;
+ background:linear-gradient(rgba(10,5,2,.70),rgba(10,5,2,.86)),url(bg.jpg) center/cover fixed no-repeat,radial-gradient(circle at 75% 5%,#5b2508,#120b07 62%);background-color:#120b07;
+ padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.wrap{max-width:460px;margin:0 auto;padding:18px 16px 40px}
+.hero{padding:34px 4px 18px}
+.hero h1{margin:0;font-size:clamp(44px,15vw,68px);font-weight:900;line-height:1.02;letter-spacing:-.5px}
+.hero h1 span{display:block;color:var(--ac2)}
+.hero p{margin:10px 0 0;color:var(--mu);font-size:16px}
+.glass{background:var(--gl);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--bd);border-radius:22px;padding:18px;margin-bottom:14px}
+.tabs{display:flex;gap:6px;background:rgba(0,0,0,.35);border-radius:14px;padding:4px;margin-bottom:6px}
+.tabs button{margin:0;background:none;color:var(--mu);padding:10px;border-radius:11px;font-weight:600}
+.tabs button.on{background:var(--ac);color:#fff}
+label{display:block;font-size:14px;color:var(--mu);margin:12px 0 4px}
+input,select{width:100%;padding:13px;font-size:16px;font-family:inherit;color:var(--tx);background:rgba(0,0,0,.4);border:1px solid var(--bd);border-radius:12px}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--ac2);outline-offset:1px}
+button{font-family:inherit;font-size:16px;font-weight:600;border:0;border-radius:14px;padding:13px 16px;cursor:pointer;background:linear-gradient(135deg,var(--ac),#c63f0c);color:#fff;width:100%;margin-top:14px}
+button.alt{background:rgba(255,162,74,.16);color:var(--ac2)}
+button.sm{width:auto;margin:0;padding:5px 12px;font-size:13px;background:none;color:var(--dn);border:1px solid var(--bd)}
+button.link{background:none;color:var(--mu);font-weight:400;font-size:14px;margin-top:6px;text-decoration:underline}
+.busy button{opacity:.55;pointer-events:none}
+.nums{display:flex;gap:10px;margin-top:12px}
+.nums div{flex:1;text-align:center;background:rgba(255,162,74,.13);border-radius:16px;padding:12px 6px}
+.nums b{display:block;font-size:42px;line-height:1.1;font-weight:900;color:var(--ac2)}
+.bar{height:9px;background:rgba(255,255,255,.12);border-radius:6px;overflow:hidden;margin:14px 0 4px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:6px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--bd)}
+.mu{color:var(--mu);font-size:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.top h2{margin:0;font-size:22px}
+.done{color:var(--ac2);text-align:center;font-weight:900;font-size:20px;margin-top:10px}
+.hide{display:none!important}
+details{border-top:1px solid var(--bd);margin-top:10px;padding-top:8px}
+summary{cursor:pointer;color:var(--ac2);font-size:14px}
+.pl{padding:14px 16px}
+.pl .h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.pl .h b{font-size:18px}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);max-width:90vw;background:#2a160a;border:1px solid var(--ac);color:var(--tx);padding:11px 18px;border-radius:14px;font-size:15px;z-index:9}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .4s ease}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- الرئيسية: دخول / حساب جديد -->
+<section id="home">
+  <div class="hero"><h1>تمرين<span>السلة</span></h1><p>سجّلي حضورك وعدّي حصصك.</p></div>
+  <div class="glass">
+    <div class="tabs"><button id="tLogin" class="on">دخول</button><button id="tReg">حساب جديد</button></div>
+    <label for="nm">الاسم</label><input id="nm" autocomplete="username">
+    <label for="pw">كلمة السر</label><input id="pw" type="password" autocomplete="current-password">
+    <div id="regBox" class="hide">
+      <label for="pw2">أكدي كلمة السر</label><input id="pw2" type="password" autocomplete="new-password">
+      <label for="plan">نوع الاشتراك</label>
+      <select id="plan"><option value="8">٨ مرات</option><option value="12">١٢ مرة</option></select>
+      <label for="st">تاريخ بداية الاشتراك</label><input id="st" type="date">
+    </div>
+    <button id="go">دخول</button>
+    <div class="mu" id="hint" style="margin-top:10px"></div>
+  </div>
+  <div style="text-align:center"><button class="link" id="toAdm">دخول الإدارة</button></div>
+</section>
+
+<!-- صفحة اللاعبة -->
+<section id="dash" class="hide">
+  <div class="glass">
+    <div class="top"><h2 id="dn"></h2><button class="sm" id="out" style="color:var(--mu)">خروج</button></div>
+    <div class="mu" id="info"></div>
+    <div class="nums"><div><b id="att">0</b>حضرت</div><div><b id="rem">0</b>فاضل</div></div>
+    <div class="bar"><i id="pb"></i></div>
+    <div id="fin" class="done hide">الاشتراك خلص 🎉</div>
+    <button id="today">✅ حضرت النهارده</button>
+    <div id="renewBox" class="hide">
+      <div class="mu" style="text-align:center;margin-top:6px">عايزة تجددي الاشتراك؟ اختاري التاريخ والنوع:</div>
+      <label for="rd">تاريخ بداية الاشتراك الجديد</label><input id="rd" type="date">
+      <label for="rp">نوع الاشتراك الجديد</label>
+      <select id="rp"><option value="8">٨ مرات</option><option value="12">١٢ مرة</option></select>
+      <button id="renewGo">🔄 جدّدي الاشتراك</button>
+    </div>
+  </div>
+  <div class="glass" id="pastBox">
+    <b>نسيتي تسجلي يوم؟</b>
+    <label for="pd">اليوم اللي حضرتي فيه</label><input id="pd" type="date">
+    <button class="alt" id="addPast">سجّلي الحضور في اليوم ده</button>
+  </div>
+  <div class="glass" id="exBox">
+    <b>اعتذار عن يوم</b> <span class="mu">(مش بيتخصم من الاشتراك)</span>
+    <label for="ed">اليوم</label><input id="ed" type="date">
+    <label for="eb">مين اللي اعتذر؟</label>
+    <select id="eb"><option value="me">أنا اعتذرت</option><option value="coach">المدربة اعتذرت</option></select>
+    <button class="alt" id="addEx">سجّلي الاعتذار</button>
+    <div id="exlist"></div>
+  </div>
+  <div class="glass"><b>أيام الحضور</b><div id="list"></div></div>
+</section>
+
+<!-- الإدارة (قراءة فقط) -->
+<section id="adm" class="hide">
+  <div class="glass">
+    <div class="top"><h2>الإدارة</h2><button class="sm" id="admOut" style="color:var(--mu)">خروج</button></div>
+    <div id="admLogin">
+      <label for="ap">كلمة سر الإدارة</label><input id="ap" type="password" autocomplete="current-password">
+      <button id="admGo">دخول</button>
+    </div>
+    <div id="admView" class="hide">
+      <div class="mu" id="sum"></div>
+      <label for="q">دوّري باسم لاعبة</label><input id="q">
+      <button class="alt" id="refresh">تحديث البيانات</button>
+    </div>
+  </div>
+  <div id="plist"></div>
+</section>
+
+</div>
+<div id="toast" class="hide"></div>
+
+<script>
+var API = "https://script.google.com/macros/s/AKfycbzePnjFJOUUxCzpgljcGOGPkA_FyEoRrqr_kJ9s5ZQ8wZoxGjYvoj3yH6GZdOPgfEwYIg/exec";
+var $ = function (i) { return document.getElementById(i) };
+var U = null, P = null, AP = null, ALL = [], mode = "login", tt = null;
+
+function toast(t) { var e = $("toast"); e.textContent = t; e.classList.remove("hide"); clearTimeout(tt); tt = setTimeout(function () { e.classList.add("hide") }, 3800) }
+function view(id) { ["home", "dash", "adm"].forEach(function (x) { $(x).classList.toggle("hide", x !== id) }); window.scrollTo(0, 0) }
+function today() { var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10) }
+function fmt(s) { var p = s.split("-"); return new Date(+p[0], p[1] - 1, +p[2]).toLocaleDateString("ar-EG", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) }
+function planTxt(t) { return t == 2 ? "مرتين" : t == 12 ? "١٢ مرة" : t + " مرات" }
+
+async function api(body) {
+  if (API.indexOf("PASTE") === 0) throw new Error("لسه ما حطيتيش رابط Apps Script في الملف");
+  var r = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) });
+  var j = await r.json();
+  if (!j.ok) throw new Error(j.error || "حصل خطأ");
+  return j;
+}
+async function run(fn) {
+  document.body.classList.add("busy");
+  try { await fn() } catch (e) { toast(e.message || "حصل خطأ، جرّبي تاني") }
+  document.body.classList.remove("busy");
+}
+function remember() { try { sessionStorage.setItem("bb", JSON.stringify(U)) } catch (e) {} }
+function forget() { try { sessionStorage.removeItem("bb") } catch (e) {} }
+
+/* ---------- الرئيسية ---------- */
+function setMode(m) {
+  mode = m;
+  $("tLogin").classList.toggle("on", m === "login"); $("tReg").classList.toggle("on", m === "reg");
+  $("regBox").classList.toggle("hide", m !== "reg");
+  $("go").textContent = m === "reg" ? "إنشاء الحساب" : "دخول";
+  $("hint").textContent = m === "reg" ? "اختاري كلمة سر بسيطة (٤ حروف أو أكتر) وافتكريها، هي اللي بتحمي بياناتك." : "";
+  $("pw").autocomplete = m === "reg" ? "new-password" : "current-password";
+  if (m === "reg" && !$("st").value) $("st").value = today();
+}
+$("tLogin").onclick = function () { setMode("login") };
+$("tReg").onclick = function () { setMode("reg") };
+$("go").onclick = function () {
+  var n = $("nm").value.trim(), p = $("pw").value;
+  if (!n || !p) { toast("اكتبي الاسم وكلمة السر"); return }
+  if (mode === "login") {
+    run(async function () {
+      var j = await api({ action: "login", name: n, password: p });
+      U = { name: j.player.name, password: p }; P = j.player; remember(); $("pw").value = ""; render();
+    });
+  } else {
+    if (p.length < 4) { toast("كلمة السر لازم تكون ٤ حروف على الأقل"); return }
+    if (p !== $("pw2").value) { toast("كلمتين السر مش زي بعض"); return }
+    if (!$("st").value) { toast("اختاري تاريخ بداية الاشتراك"); return }
+    run(async function () {
+      var j = await api({ action: "register", name: n, password: p, total: +$("plan").value, start: $("st").value });
+      U = { name: j.player.name, password: p }; P = j.player; remember(); $("pw").value = ""; $("pw2").value = ""; render();
+    });
+  }
+};
+$("out").onclick = function () { U = null; P = null; forget(); view("home") };
+
+/* ---------- صفحة اللاعبة ---------- */
+function commit(next) {
+  return run(async function () {
+    var j = await api({ action: "save", name: U.name, password: U.password, data: next });
+    P = j.player; render();
+  });
+}
+function cp() { return { total: P.total, start: P.start, dates: P.dates.slice(), ex: P.ex.slice() } }
+function render() {
+  var n = P.dates.length, r = Math.max(0, P.total - n);
+  $("dn").textContent = "أهلاً " + P.name;
+  $("info").textContent = "اشتراك " + planTxt(P.total) + " - بداية من " + fmt(P.start);
+  $("att").textContent = n; $("rem").textContent = r; $("pb").style.width = Math.min(100, n / P.total * 100) + "%";
+  var fin = r === 0;
+  $("fin").classList.toggle("hide", !fin); $("renewBox").classList.toggle("hide", !fin);
+  if (fin) { $("rd").value = today() }
+  $("today").classList.toggle("hide", fin); $("pastBox").classList.toggle("hide", fin);
+  $("exBox").classList.toggle("hide", fin && !P.ex.length);
+  $("pd").value = today(); $("pd").min = P.start; $("ed").value = today(); $("ed").min = P.start;
+  var L = $("list"); L.innerHTML = "";
+  if (!n) { L.innerHTML = '<div class="mu" style="padding:8px 0">لسه مفيش حضور</div>' }
+  P.dates.slice().sort().forEach(function (d, k) {
+    var row = document.createElement("div"); row.className = "row";
+    var t = document.createElement("span"); t.textContent = (k + 1) + " - " + fmt(d);
+    var b = document.createElement("button"); b.className = "sm"; b.textContent = "حذف";
+    b.onclick = function () { if (confirm("تحذفي حضور يوم " + fmt(d) + "؟")) { var x = cp(); x.dates = x.dates.filter(function (y) { return y !== d }); commit(x) } };
+    row.appendChild(t); row.appendChild(b); L.appendChild(row);
+  });
+  var E = $("exlist"); E.innerHTML = "";
+  P.ex.slice().sort(function (a, b) { return a.d < b.d ? -1 : 1 }).forEach(function (e) {
+    var row = document.createElement("div"); row.className = "row";
+    var t = document.createElement("span"); t.textContent = fmt(e.d) + " - " + (e.by === "coach" ? "اعتذرت المدربة" : "اعتذرت أنا");
+    var b = document.createElement("button"); b.className = "sm"; b.textContent = "حذف";
+    b.onclick = function () { if (confirm("تحذفي الاعتذار ده؟")) { var x = cp(); x.ex = x.ex.filter(function (y) { return y.d !== e.d }); commit(x) } };
+    row.appendChild(t); row.appendChild(b); E.appendChild(row);
+  });
+  view("dash");
+}
+function addDay(d) {
+  if (P.dates.length >= P.total) { toast("الاشتراك خلص"); return }
+  if (d < P.start) { toast("اليوم ده قبل بداية الاشتراك"); return }
+  if (P.dates.indexOf(d) > -1) { toast("اليوم ده متسجل قبل كده"); return }
+  if (P.ex.some(function (x) { return x.d === d }) && !confirm("اليوم ده مسجّل عليه اعتذار. تسجلي حضور برضه؟")) return;
+  var x = cp(); x.dates.push(d); commit(x);
+}
+$("today").onclick = function () { addDay(today()) };
+$("addPast").onclick = function () { var d = $("pd").value; if (!d) { toast("اختاري اليوم"); return } addDay(d) };
+$("addEx").onclick = function () {
+  var d = $("ed").value;
+  if (!d) { toast("اختاري اليوم"); return }
+  if (d < P.start) { toast("اليوم ده قبل بداية الاشتراك"); return }
+  if (P.dates.indexOf(d) > -1 || P.ex.some(function (x) { return x.d === d })) { toast("اليوم ده متسجل قبل كده"); return }
+  var x = cp(); x.ex.push({ d: d, by: $("eb").value }); commit(x);
+};
+$("renewGo").onclick = function () {
+  var s = $("rd").value;
+  if (!s) { toast("اختاري تاريخ بداية الاشتراك الجديد"); return }
+  commit({ total: +$("rp").value, start: s, dates: [], ex: [] });
+};
+
+/* ---------- الإدارة (قراءة فقط) ---------- */
+$("toAdm").onclick = function () { $("admLogin").classList.toggle("hide", !!AP); view("adm") };
+$("admOut").onclick = function () { AP = null; ALL = []; $("ap").value = ""; $("admView").classList.add("hide"); $("admLogin").classList.remove("hide"); $("plist").innerHTML = ""; view("home") };
+function loadAdm() {
+  return run(async function () {
+    var j = await api({ action: "admin", password: AP });
+    ALL = j.players; $("admLogin").classList.add("hide"); $("admView").classList.remove("hide"); drawAdm();
+  });
+}
+$("admGo").onclick = function () { AP = $("ap").value; if (!AP) { toast("اكتبي كلمة السر"); return } loadAdm().then(function () { if ($("admView").classList.contains("hide")) AP = null }) };
+$("refresh").onclick = loadAdm;
+$("q").oninput = drawAdm;
+function drawAdm() {
+  var q = $("q").value.trim().toLowerCase(), box = $("plist"); box.innerHTML = "";
+  var done = ALL.filter(function (p) { return p.dates.length >= p.total }).length;
+  $("sum").textContent = ALL.length + " لاعبة، منهم " + done + " خلّصوا اشتراكهم";
+  ALL.filter(function (p) { return !q || p.name.toLowerCase().indexOf(q) > -1 })
+    .sort(function (a, b) { return a.name < b.name ? -1 : 1 }).forEach(function (p) {
+      var n = p.dates.length, d = document.createElement("div"); d.className = "glass pl";
+      var h = document.createElement("div"); h.className = "h";
+      var nm = document.createElement("b"); nm.textContent = p.name;
+      var st = document.createElement("span"); st.className = "mu"; st.textContent = "حضرت " + n + " من " + p.total + " - فاضل " + Math.max(0, p.total - n);
+      h.appendChild(nm); h.appendChild(st); d.appendChild(h);
+      var bar = document.createElement("div"); bar.className = "bar"; var i = document.createElement("i"); i.style.width = Math.min(100, n / p.total * 100) + "%"; bar.appendChild(i); d.appendChild(bar);
+      var det = document.createElement("details"), sm = document.createElement("summary"); sm.textContent = "التفاصيل"; det.appendChild(sm);
+      var info = document.createElement("div"); info.className = "mu"; info.textContent = "اشتراك " + planTxt(p.total) + " - بداية من " + fmt(p.start); det.appendChild(info);
+      var a = document.createElement("div"); a.style.marginTop = "6px"; a.textContent = "الحضور: " + (p.dates.length ? p.dates.slice().sort().map(fmt).join(" | ") : "لسه مفيش"); det.appendChild(a);
+      if (p.ex.length) { var e = document.createElement("div"); e.style.marginTop = "6px"; e.textContent = "الاعتذارات: " + p.ex.slice().sort(function (x, y) { return x.d < y.d ? -1 : 1 }).map(function (x) { return fmt(x.d) + " (" + (x.by === "coach" ? "المدربة" : "اللاعبة") + ")" }).join(" | "); det.appendChild(e) }
+      d.appendChild(det); box.appendChild(d);
+    });
+  if (!box.children.length) { box.innerHTML = '<div class="mu" style="text-align:center">مفيش نتايج</div>' }
+}
+
+/* ---------- بداية الصفحة ---------- */
+setMode("login");
+(function () {
+  var s = null; try { s = JSON.parse(sessionStorage.getItem("bb") || "null") } catch (e) {}
+  if (!s || API.indexOf("PASTE") === 0) return;
+  run(async function () {
+    var j = await api({ action: "login", name: s.name, password: s.password });
+    U = { name: j.player.name, password: s.password }; P = j.player; render();
+  });
+})();
+</script>
+</body>
+</html>

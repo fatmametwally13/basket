@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حضور تمرين السلة</title>
+<style>
+:root{--bg:#fff7ed;--card:#fff;--tx:#1f2937;--mu:#6b7280;--ac:#ea580c;--ac2:#fed7aa;--bd:#e5e7eb;--dn:#dc2626;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1410;--card:#262019;--tx:#f5f5f4;--mu:#a8a29e;--ac:#fb923c;--ac2:#431407;--bd:#3f3a34;--dn:#f87171;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1a1410;--card:#262019;--tx:#f5f5f4;--mu:#a8a29e;--ac:#fb923c;--ac2:#431407;--bd:#3f3a34;--dn:#f87171;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Tahoma,"Segoe UI",Arial,sans-serif;line-height:1.6}
+main{max-width:480px;margin:0 auto;padding:16px}
+h1{font-size:22px;text-align:center;margin:8px 0 16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:14px}
+label{display:block;font-size:14px;color:var(--mu);margin:10px 0 4px}
+input,select{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font-family:inherit}
+button{font-family:inherit;font-size:16px;border:0;border-radius:12px;padding:12px 16px;cursor:pointer;background:var(--ac);color:#fff;width:100%;margin-top:12px}
+button.alt{background:var(--ac2);color:var(--ac)}
+button.sm{width:auto;margin:0;padding:6px 12px;font-size:13px;background:none;color:var(--dn);border:1px solid var(--bd)}
+.big{display:flex;gap:10px;text-align:center}
+.big div{flex:1;background:var(--ac2);border-radius:12px;padding:12px}
+.big b{display:block;font-size:34px;color:var(--ac)}
+.bar{height:10px;background:var(--bd);border-radius:6px;overflow:hidden;margin:14px 0 4px}
+.bar i{display:block;height:100%;background:var(--ac)}
+.row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd)}
+.mu{color:var(--mu);font-size:14px}
+.done{color:var(--dn);text-align:center;font-weight:bold;margin-top:8px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>🏀 حضور تمرين السلة</h1>
+
+<div id="login" class="card">
+  <label for="who">دخول باسمي</label>
+  <select id="who"></select>
+  <button id="enter">دخول</button>
+  <button id="newbtn" class="alt">+ اشتراك جديد</button>
+</div>
+
+<div id="reg" class="card hide">
+  <b id="regTitle">تسجيل اشتراك</b>
+  <div id="nameBox"><label for="nm">الاسم</label><input id="nm" autocomplete="off"></div>
+  <label for="plan">نوع الاشتراك</label>
+  <select id="plan"><option value="8">٨ مرات</option><option value="2">مرتين</option></select>
+  <label for="st">تاريخ بداية الاشتراك</label>
+  <input id="st" type="date">
+  <button id="save">حفظ</button>
+  <button id="cancel" class="alt">رجوع</button>
+</div>
+
+<div id="dash" class="hide">
+  <div class="card">
+    <div class="row" style="border:0"><b id="dn"></b><button class="sm" id="out" style="color:var(--mu)">خروج</button></div>
+    <div class="mu" id="info"></div>
+    <div class="big"><div><b id="att">0</b>حضرت</div><div><b id="rem">0</b>فاضل</div></div>
+    <div class="bar"><i id="pb"></i></div>
+    <div id="fin" class="done hide">الاشتراك خلص 🎉</div>
+    <button id="today">✅ حضرت النهارده</button>
+    <button id="renew" class="hide">🔄 تجديد اشتراك جديد</button>
+  </div>
+  <div class="card" id="pastBox">
+    <b>نسيت تسجل يوم؟</b>
+    <label for="pd">اختار اليوم اللي حضرت فيه</label>
+    <input id="pd" type="date">
+    <button class="alt" id="addPast">سجّل الحضور في اليوم ده</button>
+  </div>
+  <div class="card" id="exBox">
+    <b>اعتذار عن يوم</b>
+    <div class="mu">الاعتذار مش بيتخصم من الاشتراك</div>
+    <label for="ed">اليوم</label>
+    <input id="ed" type="date">
+    <label for="eb">مين اللي اعتذر؟</label>
+    <select id="eb"><option value="me">أنا اعتذرت</option><option value="coach">المدربة اعتذرت</option></select>
+    <button class="alt" id="addEx">سجّل الاعتذار</button>
+    <div id="exlist"></div>
+  </div>
+  <div class="card">
+    <b>أيام الحضور</b>
+    <div id="list"></div>
+  </div>
+</div>
+</main>
+<script>
+var KEY="basket-v1",S={people:[]},cur=null,renewing=false;
+function load(){try{var r=localStorage.getItem(KEY);if(r)S=JSON.parse(r);if(!S.people)S={people:[]}}catch(e){S={people:[]}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function today(){var d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)}
+function fmt(s){var p=s.split("-");return new Date(+p[0],p[1]-1,+p[2]).toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}
+function show(v){["login","reg","dash"].forEach(function(x){$(x).classList.toggle("hide",x!==v)})}
+function home(){cur=null;renewing=false;var w=$("who");w.innerHTML="";
+  S.people.forEach(function(p,i){var o=document.createElement("option");o.value=i;o.textContent=p.name;w.appendChild(o)});
+  $("enter").classList.toggle("hide",!S.people.length);w.previousElementSibling.classList.toggle("hide",!S.people.length);w.classList.toggle("hide",!S.people.length);
+  show("login")}
+function openReg(renew){renewing=renew;$("regTitle").textContent=renew?"تجديد الاشتراك":"تسجيل اشتراك جديد";
+  $("nameBox").classList.toggle("hide",renew);$("nm").value="";$("st").value=today();show("reg")}
+function render(){var p=S.people[cur];if(!p){home();return}
+  var n=p.dates.length,r=Math.max(0,p.total-n);
+  $("dn").textContent="أهلاً "+p.name;
+  $("info").textContent="اشتراك "+(p.total==2?"مرتين":p.total+" مرات")+" - بداية من "+fmt(p.start);
+  $("att").textContent=n;$("rem").textContent=r;$("pb").style.width=Math.min(100,n/p.total*100)+"%";
+  var fin=r===0;$("fin").classList.toggle("hide",!fin);$("renew").classList.toggle("hide",!fin);
+  $("today").classList.toggle("hide",fin);$("pastBox").classList.toggle("hide",fin);$("exBox").classList.toggle("hide",fin&&!(p.ex||[]).length);
+  $("pd").value=today();$("pd").min=p.start;
+  var L=$("list");L.innerHTML="";
+  if(!n){L.innerHTML='<div class="mu" style="padding:8px 0">لسه مفيش حضور</div>'}
+  p.dates.slice().sort().forEach(function(d,k){var row=document.createElement("div");row.className="row";
+    var t=document.createElement("span");t.textContent=(k+1)+" - "+fmt(d);
+    var b=document.createElement("button");b.className="sm";b.textContent="حذف";
+    b.onclick=function(){if(confirm("تحذف حضور يوم "+fmt(d)+"؟")){p.dates=p.dates.filter(function(x){return x!==d});save();render()}};
+    row.appendChild(t);row.appendChild(b);L.appendChild(row)});
+  $("ed").value=today();$("ed").min=p.start;
+  var E=$("exlist");E.innerHTML="";
+  (p.ex||[]).slice().sort(function(a,b){return a.d<b.d?-1:1}).forEach(function(x){var row=document.createElement("div");row.className="row";
+    var t=document.createElement("span");t.textContent=fmt(x.d)+" - "+(x.by=="coach"?"اعتذرت المدربة":"اعتذرت أنا");
+    var b=document.createElement("button");b.className="sm";b.textContent="حذف";
+    b.onclick=function(){if(confirm("تحذف الاعتذار ده؟")){p.ex=p.ex.filter(function(y){return y.d!==x.d});save();render()}};
+    row.appendChild(t);row.appendChild(b);E.appendChild(row)});
+  show("dash")}
+function addEx(){var p=S.people[cur],d=$("ed").value;
+  if(!d){alert("اختار اليوم");return}
+  if(d<p.start){alert("اليوم ده قبل بداية الاشتراك");return}
+  p.ex=p.ex||[];
+  if(p.dates.indexOf(d)>-1||p.ex.some(function(x){return x.d===d})){alert("اليوم ده متسجل قبل كده");return}
+  p.ex.push({d:d,by:$("eb").value});save();render()}
+function add(d){var p=S.people[cur];
+  if(p.dates.length>=p.total){alert("الاشتراك خلص");return}
+  if(d<p.start){alert("اليوم ده قبل بداية الاشتراك");return}
+  if(p.dates.indexOf(d)>-1){alert("اليوم ده متسجل قبل كده");return}
+  p.dates.push(d);save();render()}
+$("newbtn").onclick=function(){openReg(false)};
+$("cancel").onclick=function(){cur===null?home():render()};
+$("enter").onclick=function(){cur=+$("who").value;render()};
+$("out").onclick=home;
+$("save").onclick=function(){var st=$("st").value,total=+$("plan").value;
+  if(!st){alert("اختار تاريخ البداية");return}
+  if(renewing){var p=S.people[cur];p.total=total;p.start=st;p.dates=[];p.ex=[];save();render();return}
+  var nm=$("nm").value.trim();if(!nm){alert("اكتب اسمك");return}
+  S.people.push({name:nm,total:total,start:st,dates:[]});cur=S.people.length-1;save();render()};
+$("renew").onclick=function(){openReg(true)};
+$("today").onclick=function(){add(today())};
+$("addEx").onclick=addEx;
+$("addPast").onclick=function(){var d=$("pd").value;if(!d){alert("اختار اليوم");return}add(d)};
+load();home();
+</script>
+</body>
+</html>
